@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link rel="stylesheet" href="style.css">
+        <script src="script.js"></script>
+    </head>
+    <body>
+        <header>
+            <h1>Register</h1>
+        </header>
+        <div id="register-form">
+            <form action="register.php" method="POST" onsubmit="return validateRegisterForm()">
+                <label for="name">Full Name</label>
+                <input type="text" name="name" id="name" required>
+
+                <label for="name">ID</label>
+                <input type="text" name="id" id="number" placeholder="Enter your ID" required>
+
+                <label for="email">Email:</lable>
+                <input type="email" name="email" id="email" placeholder="Enter your email" required>
+
+                <label for ="password">Password</lable>
+                <input type="password"name="password" id="password" placeholder="Enter your password" required>
+
+                <label for="role"> Register As:</lable>
+                <select name="role"id="role" required onchange="updateRoleFields(this)">
+                    <option value="" disable selected>Select your role</option>
+                    <option value="admin">Admin</option>
+                    <option value="student">Student</option>
+                    <option value="maintenance">Maintenance</option>
+
+                </select>
+                <button type="submit">Register</button>
+             </form>
+
+             <p> Already have an account? <a href="login.html">Login here</a></p>
+        </div>
+    </body>
+</html>

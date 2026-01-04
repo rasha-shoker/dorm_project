@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Student Dashboard</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="script.js"></script>
+        
+        <script>
+        function showRequestConfirmation(){
+        let room=document.getElementById("room").value;
+        let date=document.getElementById("move-in-date").value;
+
+        if(room && date){
+            alert("Room request submitted for " + room + " starting from " + date);}
+
+         else {
+             alert("Please select a room type and a move-in date.");
+
+         }
+        }
+
+        function showCancelConfirmation(){
+    alert("Your room request has ben cancelled.");
+        }
+        function showUpdateConfirmation(){
+            alert("Your booking has been updated.");
+        }
+
+    function openUpdateModal(){
+        document.getElementById("update-modal").style.display="block";
+    }
+    function closeUpdateModal(){
+        document.getElementById("update-modal").style.display="none";
+    }
+
+</script>
+    </head>
+<body>
+<header>
+    <h1>Welcome, Student</h1>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#request">Request Room</a></li>
+            <li><a href="#manage">Manage Booking</a></li>
+            <li><a href="logout.html">Logout</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="request">
+    <h2> Request a Room</h2>
+        <lable for="room-type">Choose Room Type:</lable>
+        <select id="room-type"name="room-type" required>
+            <option value="">Select a room type</option>
+        <option value="single">Single Room</option>
+        <option value="double">Double Room</option>
+        <option value="deluxe">Deluxe Room</option>
+        </select>
+
+        <label for="move-in-date">Move-in-Date:</label>
+        <input type="date"id="move-in-date" name="move-in-date" required>
+        <button type="button" onclick="showRequestConfirmation()">Request</button>
+    </form>
+</section>
+
+<section id="manage">
+    <h2>Your Booking</h2>
+    <table>
+        <tr>
+            <th>Room Type</th>
+            <th>Move-in Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        <tr>
+            <td>Single Room</td>
+            <td>2025-03-01</td>
+            <td>Pending</td>
+            <td>
+                <button onclick="openUpdateModal()">Update</button>
+                <button onclick="showCancelConfirmation()">Cancel</button>
+                
+            </td>
+        </tr>
+    </table>
+</section>
+
+
+<div id="update-modal" style="display:none" class="modal-content"></div>
+    <h2>Update Booking</h2>
+    <form>
+        <label>Booking ID:</lable>
+        <input type="text" id="booking-id-update"readonly>
+
+        <label>Choose New Room Type:</label>
+        <select id="room-update">
+            <option value="single">Single</option>
+            <option value="double">Double Room</option>
+            <option value="deluxe">Deluxe Room</option>
+        </select>
+
+        <label>Select New Move-in Date:</label>
+        <input type="date" id="Move-in Date" required>
+
+       <button type="button" onclick="showUpdateConfirmation()">Update Booking</button>
+    <button type="button" onclick="closeUpdateModal()">Close</button>
+    </form>
+</div>
+
+    
+</body>
+</html>

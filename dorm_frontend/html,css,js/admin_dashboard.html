@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Dorm Admin Dashboard</title>
+        <link rel="stylesheet" href="style.css">
+
+        <script>
+            function closeAllModals(){
+                closeAddRoomModal();
+                closeAddStudentModal();
+                closeUpdateRoomModal();
+                closeUpdateStudentModal();
+            }
+            function openAddRoomModal(){
+                closeAllModals();
+                document.getElementById("add-room-modal").style.display="block";
+            }
+            function closeAddRoomModal(){
+                document.getElementById("add-room-modal").style.display="none";
+            }
+            function openAddStudentModal(){
+                closeAllModals();
+                document.getElementById("add-student-modal").style.display="block";
+            }
+            function closeAddStudentModal(){
+                document.getElementById("add-student-modal").style.display="none";
+            }
+            function openUpdateRoomModal(){
+            closeAllModals();
+            document.getElementById("update-room-modal").style.display="block";
+            }
+            function closeUpdateRoomModal(){
+            document.getElementById("update-room-modal").style.display="none";
+            }
+            function openUpdateStudentModal(){
+            closeAllModals();
+            document.getElementById("update-student-modal").style.display="block";
+            }
+            function closeUpdateStudentModal(){
+            document.getElementById("update-student-modal").style.display="none";
+            }
+            
+        </script>
+    </head>
+    <body>
+        <header>
+            <h1>Welcome,Admin</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#manage-rooms">Manage Rooms</a></li>
+                    <li><a href="#manage-students">Manage Students</a></li>
+                    <li><a href="logout.html">Logout</a></li>
+                </ul>
+            </nav>
+         </header>
+
+         <section id="manage-rooms">
+            <h2>Manage Rooms</h2>
+            <button onclick="openAddRoomModal()">Add Room</button>
+            <table>
+                <tr>
+                    <th>Room Number</th>
+                    <th>Room Type</th>
+                    <th>Actions</th>
+                </tr>
+                <tr>
+                    <td>101</td>
+                    <td>Single</td>
+                    <td>
+                        <button type="button" onclick="openUpdateRoomModal()">Edit</button>
+                        <button>Delete</button>
+                    </td>
+                </tr>
+                 <tr>
+                    <td>207</td>
+                    <td>Deluxe</td>
+                    <td>
+                        <button type="button" onclick="openUpdateRoomModal()">Edit</button>
+                        <button>Delete</button>
+                    </td>
+                </tr>
+            </table>
+         </section>
+
+         <section id="manage-students">
+            <h2>Manage Students</h2>
+            <button onclick="openAddStudentModal()">Add Student</button>
+            <table>
+                <tr>
+                    <th>Full Name</th>
+                    <th>Student ID</th>
+                    <th>Actions</th>
+                </tr>
+                <tr>
+                    <td>Rasha Shoker</td>
+                    <td>10121169</td>
+                        <td>
+                        <button type="button" onclick="openUpdateStudentModal()">Edit</button>
+                        <button>Delete</button>
+                    </td>
+                </tr>
+                 <tr>
+                    <td>Fatima Shmeis</td>
+                    <td>101220724</td>
+                    <td>
+                        <button type="button" onclick="openUpdateStudentModal()">Edit</button>
+                        <button>Delete</button>
+                    </td>
+                </tr>
+            </table>
+         </section>
+
+         <div id="add-room-modal" style="display:none;" class="modal-content">
+            <h2>Add Room</h2>
+            <form id="add-room-form">
+                <label for="room-number">Room Number:</label>
+                <input type="text" id="room-number" name="room-number" required>
+
+                <label for="room-type">Room Type:</label>
+                <select id="room-type" name="room-type" required>
+                    <option value="">Select room type</option>
+                    <option value="single">Single</option>
+                    <option value="double">Double</option>
+                    <option value="deluxe">Deluxe</option>
+                </select>
+
+                 <label for="room-price">Price per Month:</label>
+                 <input type="number" id="room-price" name="room-price" required>
+
+                 <button type="submit">Add Room</button>
+                 <button type="button" onclick="closeAddRoomModal()">Close</button>
+            </form>
+         </div>
+
+         <div id="update-room-modal" style="display:none;" class="modal-content">
+            <h2>Update Room</h2>
+            <form id="update-room-form">
+                 <label for="room-new-number">Room Number:</label>
+                 <input type="text" id="room-new-number" name="proom-new-number" required>
+
+                 <label for="room-new-type">Room Type:</label>
+                 <select id="room-new-type" name="room-new-type" required>
+                    <option value="single">Single</option>
+                    <option value="double">Double</option>
+                    <option value="deluxe">Deluxe</option>
+                </select>
+
+                 <label for="room-new-price">Price per Month:</label>
+                 <input type="number" id="room-new-price" name="room-new-price" required>
+
+                 <button type="submit">Update Room</button>
+                 <button type="button" onclick="closeUpdateRoomModal()">Close</button>
+            </form>
+         </div>
+
+         <div id="add-student-modal" style="display:none;" class="modal-content">
+            <h2>Add Student</h2>
+            <form id="add-student-form">
+                 <label for="student-name">Full Name:</label>
+                 <input type="text" id="student-name" name="student-name" required>
+
+                 <label for="student-id">Student ID:</label>
+                 <input type="text" id="student-id" name="student-id" required>
+
+                  <label for="student-email">Email:</label>
+                  <input type="email" id="student-email" name="student-email" required>
+
+                 <label for="student-password">Password:</label>
+                 <input type="password" id="student-password" name="student-password" required>
+
+                 <button type="submit">Add Student</button>
+                 <button type="button" onclick="closeAddStudentModal()">Close</button>
+            </form>
+         </div>
+
+         <div id="update-student-modal" style="display:none;" class="modal-content">
+            <h2>Update Student</h2>
+            <form id="update-student-form">
+                <label for="student-new-name">Full Name:</label>
+                <input type="text" id="student-new-name" name="student-new-name" required>
+
+                <label for="student-new-id">Student ID:</label>
+                <input type="text" id="student-new-id" name="student-new-id" required>
+
+                <label for="student-new-email">Email:</label>
+                 <input type="email" id="student-new-email" name="student-new-email" required>
+
+                 <label for="student-new-password">Password:</label>
+                 <input type="password" id="student-new-password" name="student-new-password" required>
+                 
+                 <button type="submit">Update Student</button>
+                 <button type="button" onclick="closeUpdateStudentModal()">Close</button>
+            </form>
+         </div>
+    </body>
+</html>

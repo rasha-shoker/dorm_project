@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Maintenance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        function markAsDone(){
+            alert("The maintenance request has been marked as done.");
+        }
+    </script>
+</head>
+
+<body>
+
+<header>
+    <h1>Welcome, Maintenance Staff</h1>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#requests">Maintenance Requests</a></li>
+            <li><a href="login.html">Logout</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="requests">
+    <h2>Maintenance Requests</h2>
+
+    <table>
+        <tr>
+            <th>Room Number</th>
+            <th>Issue Type</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        <tr>
+            <td>101</td>
+            <td>Electricity</td>
+            <td>Light not working</td>
+            <td>Pending</td>
+            <td>
+                <button onclick="markAsDone()">Mark as Done</button>
+            </td>
+        </tr>
+
+        <tr>
+            <td>203</td>
+            <td>Plumbing</td>
+            <td>Water leakage</td>
+            <td>Pending</td>
+            <td>
+                <button onclick="markAsDone()">Mark as Done</button>
+            </td>
+        </tr>
+    </table>
+</section>
+
+<footer>
+    <p>&copy; 2025 Dorm Management System. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
